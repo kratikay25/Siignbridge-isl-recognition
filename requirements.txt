@@ -1,0 +1,11 @@
+opencv-python==4.10.0.84
+mediapipe==0.10.14
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+joblib==1.4.2
+Flask==3.0.3
+gTTS==2.5.1
+pyttsx3==2.90
+matplotlib==3.9.1
+seaborn==0.13.2

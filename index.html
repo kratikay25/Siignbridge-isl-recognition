@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SignBridge — ISL Communication System</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav class="navbar navbar-dark sb-navbar">
+  <div class="container">
+    <span class="navbar-brand fw-bold">🤟 SignBridge</span>
+    <span class="text-white-50 small">AI-Powered Indian Sign Language Communication</span>
+  </div>
+</nav>
+
+<div class="container py-4">
+
+  {% if not model_ready %}
+  <div class="alert alert-warning">
+    <strong>No trained model found.</strong>
+    Run <code>python data_collection.py --participant p1</code> to collect data,
+    then <code>python train_model.py</code> to train a model before recognition will work.
+    {% if model_error %}<div class="small text-muted mt-1">{{ model_error }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="card sb-card">
+        <div class="card-body">
+          <h5 class="card-title">Live Camera Feed</h5>
+          <div class="ratio ratio-4x3 sb-video-wrap">
+            <img src="{{ url_for('video_feed') }}" class="sb-video" alt="Live webcam feed">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-5">
+      <div class="card sb-card mb-4">
+        <div class="card-body">
+          <h5 class="card-title">Recognition</h5>
+          <div class="text-center py-3">
+            <div class="sb-sign-label" id="signLabel">—</div>
+            <div class="progress mt-3" style="height: 10px;">
+              <div class="progress-bar" id="confidenceBar" role="progressbar" style="width:0%"></div>
+            </div>
+            <div class="small text-muted mt-1" id="confidenceText">Confidence: 0%</div>
+          </div>
+          <hr>
+          <div class="mb-2">
+            <span class="text-muted small">Confirmed sign:</span>
+            <div class="sb-confirmed" id="confirmedSign">Waiting for a stable sign…</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sb-card">
+        <div class="card-body">
+          <h5 class="card-title">Speech Output</h5>
+          <p class="text-muted small">Convert the confirmed sign into spoken audio.</p>
+          <button class="btn btn-primary w-100" id="speakBtn" disabled>🔊 Speak Confirmed Sign</button>
+          <audio id="audioPlayer" class="w-100 mt-3" controls style="display:none;"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card sb-card mt-4">
+    <div class="card-body">
+      <h5 class="card-title">Supported Vocabulary</h5>
+      <div class="d-flex flex-wrap gap-2">
+        {% for w in ["Hello","Thank You","Yes","No","Help","Water","Food","Doctor","Emergency","Goodbye"] %}
+        <span class="badge sb-badge">{{ w }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

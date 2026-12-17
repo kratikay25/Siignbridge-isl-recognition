@@ -1,0 +1,60 @@
+:root {
+  --sb-primary: #1e6f5c;
+  --sb-accent: #ff8c42;
+  --sb-bg: #f5f7f6;
+}
+
+body {
+  background-color: var(--sb-bg);
+}
+
+.sb-navbar {
+  background-color: var(--sb-primary);
+}
+
+.sb-card {
+  border: none;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.sb-video-wrap {
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.sb-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sb-sign-label {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--sb-primary);
+  min-height: 2.6rem;
+}
+
+.progress-bar {
+  background-color: var(--sb-accent);
+}
+
+.sb-confirmed {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.sb-badge {
+  background-color: var(--sb-primary);
+  color: #fff;
+  font-weight: 500;
+  padding: 0.5em 0.9em;
+  border-radius: 999px;
+}
+
+#speakBtn:disabled {
+  opacity: 0.5;
+}
